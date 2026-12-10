@@ -1,0 +1,2 @@
+
+'use client';import {useEffect,useState} from 'react';import AppShell from '../../components/AppShell';import {api} from '../../lib/api';export default function Profile(){const [me,setMe]=useState(null);useEffect(()=>{api('/auth/me').then(setMe)},[]);return <AppShell title="Profile"><div className="eyebrow">Account / identity</div><h1>Profile</h1><div className="panel profile"><div className="avatar big">{me?.name?.[0]}</div><div><h2>{me?.name}</h2><p>{me?.email}</p><span className="badge violet">{me?.role}</span></div></div></AppShell>}

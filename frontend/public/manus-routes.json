@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Dashboard"},{"path":"/login","title":"Login"},{"path":"/register","title":"Register"},{"path":"/projects","title":"Projects"},{"path":"/projects/:id","title":"Project detail"},{"path":"/tasks","title":"Tasks"},{"path":"/tasks/:id","title":"Task detail"},{"path":"/users","title":"Users"},{"path":"/profile","title":"Profile"}]}

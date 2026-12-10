@@ -1,0 +1,6 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {useParams} from 'next/navigation';
+import AppShell from '../../../components/AppShell';
+import {api} from '../../../lib/api';
+export default function ProjectDetail(){const {id}=useParams();const [p,setP]=useState(null);useEffect(()=>{if(id)api('/projects/'+id).then(setP).catch(()=>{})},[id]);if(!p)return <div className="loading">Loading project…</div>;return <AppShell title="Project detail"><a className="back" href="/projects">← Back to projects</a><div className="eyebrow">PROJECT / #{String(p.id).padStart(3,'0')}</div><h1>{p.name}</h1><p className="lede">{p.description}</p><div className="stats"><div className="stat violet"><span>Status</span><strong className="status active">{p.status}</strong></div><div className="stat cyan"><span>Tasks</span><strong>{p.task_count}</strong></div><div className="stat green"><span>Manager</span><strong>{p.manager.name}</strong></div><div className="stat amber"><span>Due</span><strong>{p.end_date}</strong></div></div><section className="panel"><div className="panelhead"><h2>Project crew</h2><span>{p.developers.length} developers</span></div><div className="people">{p.developers.map(x=><div className="comment" key={x.id}><div className="avatar">{x.name[0]}</div><div><strong>{x.name}</strong><small>{x.email}</small></div></div>)}</div></section></AppShell>}

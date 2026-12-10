@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zeon
+      POSTGRES_USER: zeon
+      POSTGRES_PASSWORD: zeon
+    ports:
+      - "5432:5432"
+    volumes:
+      - zeon_pgdata:/var/lib/postgresql/data
+volumes:
+  zeon_pgdata:

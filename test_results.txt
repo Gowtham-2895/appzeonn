@@ -1,0 +1,47 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/starlette/testclient.py:40
+  /home/ubuntu/zeonpm/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+venv/lib/python3.12/site-packages/passlib/utils/__init__.py:854
+  /home/ubuntu/zeonpm/backend/venv/lib/python3.12/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+app/main.py:77
+  /home/ubuntu/zeonpm/backend/app/main.py:77: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event('startup')
+
+venv/lib/python3.12/site-packages/fastapi/applications.py:4495
+  /home/ubuntu/zeonpm/backend/venv/lib/python3.12/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/test_api.py: 46 warnings
+  /home/ubuntu/zeonpm/backend/venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3596: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/test_api.py::test_login_success
+tests/test_api.py::test_admin_can_view_projects
+tests/test_api.py::test_developer_cannot_view_users
+tests/test_api.py::test_dashboard_uses_seeded_database_records
+  /home/ubuntu/zeonpm/backend/app/main.py:41: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    def token_for(u): return jwt.encode({'sub':str(u.id),'exp':datetime.utcnow()+timedelta(minutes=int(os.getenv('ACCESS_TOKEN_EXPIRE_MINUTES','720')))},SECRET,algorithm=ALGO)
+
+tests/test_api.py::test_admin_can_view_projects
+tests/test_api.py::test_developer_cannot_view_users
+tests/test_api.py::test_dashboard_uses_seeded_database_records
+  /home/ubuntu/zeonpm/backend/venv/lib/python3.12/site-packages/jose/jwt.py:311: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = timegm(datetime.utcnow().utctimetuple())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 57 warnings in 4.60s
